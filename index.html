@@ -328,7 +328,7 @@ let NOME="Dedo-Duro",TITULO="<h1>Dedo-Duro</h1>";const ES={},TX=s=>ES[s]??s;
 Object.assign(ES,{"Vacilou":"Se ferró",
  "Deu empate, que fase!":"¡Empató esta bagaça!",
  "Começar":"Comienzar",
- "Bora começar":"Bora comienzar",
+ "Buera começar":"Buera comienzar",
  "Voltar":"Vueltar",
  "Voltar pra treta":"Vueltar pra treta",
  "Voltar pra carta":"Vueltar pra carta",
@@ -836,7 +836,7 @@ home(){
  <div class="line ${n?"":"ghosts"}">${n?S.pl.map(p=>`<div class="sus"><button data-a="edita" data-v="${p.id}" aria-label="Editar ${esc(p.n)}">${face(p.l)}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span><i class="lap">${ICO.lapis}</i></button></div>`).join(""):[0,1,2].map(i=>`<div class="sus">${face({s:2,k:0,h:[0,2,4][i],a:0,c:7,d:i%2})}<span class="tag">?</span></div>`).join("")}</div></section>
  <section class="ctl"><form id="addf"><button type="button" class="novo" data-a="edita" data-v="0" aria-label="Montar a cara do próximo suspeito">${face(S.nv)}<i class="lap">${ICO.lapis}</i></button><input id="pname" placeholder="${TX("Nome do suspeito")}" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nome do suspeito"><button class="ok">${TX("Fichar")}</button></form>
  <div class="sec">${""}<button data-a="regras">${TX("Regras da noite")}<small>${S.meta||"Sem limite de"} casos, ${(MODES.find(m=>m[0]===S.mode)||MODES[0])[1].toLowerCase()}</small></button>${S.on?bt("zero",TX("Começar")+`<small>${TX("outro do zero")}</small>`):S.ult?bt("ultima",TX("Ver o último")+`<small>${TX("estrago")}</small>`):""}</div>
- <button class="go" data-a="start" ${ok?"":"disabled"}>${n<3?`${TX(n===2?"Falta":"Faltam")} ${3-n} ${TX(n===2?"vítima":"vítimas")}`:!total()?TX("Liga alguma carta nas regras"):S.on?TX("Voltar pra treta"):TX("Bora começar")}</button>
+ <button class="go" data-a="start" ${ok?"":"disabled"}>${n<3?`${TX(n===2?"Falta":"Faltam")} ${3-n} ${TX(n===2?"vítima":"vítimas")}`:!total()?TX("Liga alguma carta nas regras"):S.on?TX("Voltar pra treta"):TX("Buera começar")}</button>
  <p class="leg">${aviso} <a href="privacidade" style="color:inherit">Privacidade</a></p></section>`},
 regras(){return `<div class="col"><h2 style="font-size:30px;margin:0">${TX("Regras da noite")}</h2><div class="scr">
  <div><h2>${TX("Duração")}</h2>${seg("meta",S.meta,[[15,"15","rápido"],[30,"30","médio"],[50,"50","longo"],[0,"∞","sem fim"]])}</div>
@@ -856,7 +856,7 @@ card(){
   S.multi?`<button class="go" data-a="pkok" ${S.pick.length?"":"disabled"}>${S.pick.length>1?`${TX("Condenar")} ${S.pick.length}`:S.pick.length?TX("Condenar"):TX("Marca quem empatou")}</button>${bt("multi",TX("Empatou nada, volta"),'class="txt"')}`
   :duplo([bt("multi",TX("Empatou")),bt("cont","3, 2, 1"),bt("skip",TX("Pular"))]))},
 pass(){const p=quemVota(),a=S.votes[S.votes.length-1];return quadro("pass",`<div class="wall pass"><p>${S.votes.length?TX("Tá guardado. "):""}${TX("Passa o celular pra")}</p>${sus(p)}<div class="dots" aria-label="${S.votes.length} de ${S.pl.length} votaram">${S.pl.map((_,i)=>`<i class="${i<S.votes.length?"s":""}"></i>`).join("")}</div></div>`,"",
- `<button class="go enche" data-a="me"><i></i><span>${TX("Sou eu, bora votar")}</span></button>${a&&P(a[0])?bt("undo",`${esc(P(a[0]).n)} ${TX("vacilou? Vota de novo")}`,'class="txt"'):`<p class="hint" style="text-align:center">${TX("Voto anônimo. Tira o olho, curioso.")}</p>${bt("volta",TX("Voltar pra carta"),'class="txt"')}`}`)},
+ `<button class="go enche" data-a="me"><i></i><span>${TX("Sou eu, buera votar")}</span></button>${a&&P(a[0])?bt("undo",`${esc(P(a[0]).n)} ${TX("vacilou? Vota de novo")}`,'class="txt"'):`<p class="hint" style="text-align:center">${TX("Voto anônimo. Tira o olho, curioso.")}</p>${bt("volta",TX("Voltar pra carta"),'class="txt"')}`}`)},
 vote(){const me=quemVota();return quadro("vote",mini(),`<h2 class="tit">${esc(me.n)}${TX(", entrega logo, quem é?")}</h2>${rostos(opts(),"v","n",me)}`,bt("naoeu",`${TX("Não sou")} ${esc(me.n)}${TX(", volta")}`,'class="txt"'))},
 tie(){const a=S.tie.map(P);return quadro("tie",`${mini()}<div class="pena">${TX("Deu empate, que fase!")}<small>Agora é na cara dura: no 3, todo mundo aponta só entre ${a.length>2?"eles":"os dois"}. Toca em quem levou.</small></div>`,rostos(a,"dt","s"),duplo([bt("dsort",TX("Joga na roleta")),bt("dtodos",TX("Todos pagam")),bt("cont","3, 2, 1")]))},
 res(){const r=S.res,W=r.win.map(P).filter(Boolean),n=W.length;
@@ -1146,7 +1146,7 @@ const act={
  ultima:()=>{ir("fim")},
  start:()=>{S.on?retoma():newGame()},
  zero:()=>{sh={t:"conf",ti:`Apagar ${S.j>1?`os ${S.j} casos`:"a partida"}?`,tx:"O placar zera e todo mundo vira santo de novo. A galera e as regras ficam.",no:"Cancelar",ok:"Apagar e começar outra",fn:newGame}},
- encerra:()=>{sh={t:"conf",ti:TX("Acabar com a palhaçada?"),tx:S.j?`Vai direto pro resultado, com ${S.j} ${S.j>1?"casos":"caso"} na conta.`:"Ninguém levou ponto ainda.",no:TX("Nada disso, bora mais"),ok:TX("Acabou"),fn:()=>{if(S.j)finish();else{S.on=false;ir("home")}}}},
+ encerra:()=>{sh={t:"conf",ti:TX("Acabar com a palhaçada?"),tx:S.j?`Vai direto pro resultado, com ${S.j} ${S.j>1?"casos":"caso"} na conta.`:"Ninguém levou ponto ainda.",no:TX("Nada disso, buera mais"),ok:TX("Acabou"),fn:()=>{if(S.j)finish();else{S.on=false;ir("home")}}}},
  sim:()=>{const f=sh.fn;sh=null;f()},
  novo:()=>{if(S.pl.length<3)ir("home");else newGame()},next:()=>next(),manda:()=>{manda();return false},
  /* pular troca só a carta: o caso especial continua */

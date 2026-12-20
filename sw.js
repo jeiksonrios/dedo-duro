@@ -1,5 +1,5 @@
 // Cache offline do jogo. Mudou algum arquivo: aumentar o número da VERSAO antes de publicar.
-const VERSAO = 'dedo-duro-m202612200418';
+const VERSAO = 'dedo-duro-m202612201359';
 const ARQUIVOS = ['./', 'privacidade', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png'];
 const FONTES = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const LETRAS = 'https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap';
