@@ -835,7 +835,7 @@ home(){
  return `<section class="wall">${TITULO}<p class="lead">${n?TX("Toca na cara pra dar um trato no visual."):TX("Sai a carta, a galera aponta o vacilão. Levou mais dedo, paga.")}</p>
  <div class="line ${n?"":"ghosts"}">${n?S.pl.map(p=>`<div class="sus"><button data-a="edita" data-v="${p.id}" aria-label="Editar ${esc(p.n)}">${face(p.l)}<span class="tag" data-n="${esc(p.n)}">${esc(p.n)}</span><i class="lap">${ICO.lapis}</i></button></div>`).join(""):[0,1,2].map(i=>`<div class="sus">${face({s:2,k:0,h:[0,2,4][i],a:0,c:7,d:i%2})}<span class="tag">?</span></div>`).join("")}</div></section>
  <section class="ctl"><form id="addf"><button type="button" class="novo" data-a="edita" data-v="0" aria-label="Montar a cara do próximo suspeito">${face(S.nv)}<i class="lap">${ICO.lapis}</i></button><input id="pname" placeholder="${TX("Nome do suspeito")}" maxlength="14" autocomplete="off" enterkeyhint="done" aria-label="Nome do suspeito"><button class="ok">${TX("Fichar")}</button></form>
- <div class="sec"><button data-a="regras">${TX("Regras da noite")}<small>${S.meta||"Sem limite de"} casos, ${(MODES.find(m=>m[0]===S.mode)||MODES[0])[1].toLowerCase()}</small></button>${S.on?bt("zero",TX("Começar")+`<small>${TX("outro do zero")}</small>`):S.ult?bt("ultima",TX("Ver o último")+`<small>${TX("estrago")}</small>`):""}</div>
+ <div class="sec">${""}<button data-a="regras">${TX("Regras da noite")}<small>${S.meta||"Sem limite de"} casos, ${(MODES.find(m=>m[0]===S.mode)||MODES[0])[1].toLowerCase()}</small></button>${S.on?bt("zero",TX("Começar")+`<small>${TX("outro do zero")}</small>`):S.ult?bt("ultima",TX("Ver o último")+`<small>${TX("estrago")}</small>`):""}</div>
  <button class="go" data-a="start" ${ok?"":"disabled"}>${n<3?`${TX(n===2?"Falta":"Faltam")} ${3-n} ${TX(n===2?"vítima":"vítimas")}`:!total()?TX("Liga alguma carta nas regras"):S.on?TX("Voltar pra treta"):TX("Bora começar")}</button>
  <p class="leg">${aviso} <a href="privacidade" style="color:inherit">Privacidade</a></p></section>`},
 regras(){return `<div class="col"><h2 style="font-size:30px;margin:0">${TX("Regras da noite")}</h2><div class="scr">
@@ -917,19 +917,23 @@ const QTD={s:[6,0,1,7,2,3,4,5,8],h:[0,39,18,36,19,22,40,7,1,16,3,10,4,37,34,15,3
 const opcao=(l,k,i,n,t)=>`<button data-a="parte" data-v="${k}:${i}" aria-label="${t} ${n||"nenhum"}" ${pr(l[k]===i)}>${face({...l,...(k==="h"?{t:0,f:0}:{}),[k]:i})}</button>`;
 const escolhe=(ti,tx,act,ids,fora)=>`<h2>${ti}</h2><p class="hint">${tx}</p>${rostos(S.pl.filter(p=>!ids.includes(p.id)),act)}${fora}`;
 const J={
-editor(){const{l,id,n,aba}=sh,op=CORES[aba];return`<div class="pv"><div class="wall foto">${face(l)}</div><form id="edf"><label class="hint" for="enome">${id?TX("Nome"):TX("Novo suspeito")}</label><input id="enome" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="${TX("Nome")}" value="${esc(n)}"><button type="button" data-a="sorteia">${TX("Sortear a cara")}</button>${id?bt("rm",TX("Expulsar da roda"),`type="button" class="txt" data-v="${id}"`):""}</form></div>
+editor(){const{l,id,n,aba}=sh,op=CORES[aba];return`<div class="pv"><div class="wall foto">${face(l)}</div><form id="edf"><label class="hint" for="enome">${id?TX("Nome"):TX("Novo suspeito")}</label><input id="enome" maxlength="14" autocomplete="off" enterkeyhint="done" placeholder="${TX("Nome")}" value="${esc(n)}"><button type="button" data-a="sorteia">${TX("Sortear a cara")}</button>${""}${id?bt("rm",TX("Expulsar da roda"),`type="button" class="txt" data-v="${id}"`):""}</form></div>
  <div class="abas">${PARTES.map(([k,t])=>`<button data-a="aba" data-v="${k}" ${pr(k===aba)}>${TX(t)}</button>`).join("")}</div>
  <div class="ops">${aba==="x"?GRUPOS.map(([k,t,a])=>`<h3>${t}</h3>${a.map((_,i)=>opcao(l,k,i,i,t)).join("")}`).join(""):`${aba==="j"&&!l.b?"<h3>Escolhe uma barba pra cor aparecer</h3>":""}${QTD[aba].map((i,n)=>op?`<button class="cor" style="--v:${op[i]}" data-a="parte" data-v="${aba}:${i}" aria-label="${PARTES.find(p=>p[0]===aba)[1]} ${n+1}" ${pr(l[aba]===i)}>${l[aba]===i?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="#1b0714" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13l5 5L20 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:""}</button>`:opcao(l,aba,i,n+1,PARTES.find(p=>p[0]===aba)[1])).join("")}`}</div>
  <div class="duo bt">${bt("fecha",TX("Cancelar"))}<button class="go" style="margin:0;min-height:50px;flex:1.5" data-a="salva">${id?TX("Pronto"):TX("Fichar")}</button></div>`},
 menu(){return`<h2>${caso()}</h2>${efeitos()}<div class="bl">${bt("home",TX("Mudar a galera"))}${bt("regras",TX("Regras da noite"))}${bt("rank",TX("Placar"),spin?"disabled":"")}${bt("encerra",TX("Acabar com a palhaçada"))}</div><button class="go" data-a="fecha">${TX("Continuar")}</button>`},
 placar(){return`<h2>${TX("Placar")}</h2><p class="hint">Levou, 1 ponto. Pena dobrada, 2. Quebrou a lei, mais 1.</p>${bars(rows())}<button class="go" data-a="fecha">${TX("Voltar")}</button>`},
+
 conf(){return`<h2>${sh.ti}</h2><p>${sh.tx}</p><button class="go am" data-a="fecha">${sh.no}</button>${bt("sim",sh.ok)}`},
 lei(){return escolhe(TX("Quem foi o fora da lei?"),LEIS[S.lei],"leiq",[],bt("fecha",TX("Ninguém, viajei")))},
 multa(){return`<h2>${esc(P(sh.id)?.n)} ${TX("quebrou a lei")}</h2><div class="pena">${sh.txt}<small>Mais 1 ponto no placar.</small></div><button class="go" data-a="fecha">${TX("Pagou")}</button>${bt("desmulta",TX("Viajei, devolve o ponto"),'class="txt"')}`},
 junto(){return escolhe(TX("Quem vai afundar junto?"),`${esc(junta(S.res.win.map(i=>P(i)?.n||"?")))} arrasta mais alguém: 1 ponto e o mesmo castigo.`,"leva",S.res.win,bt("leva",TX("Ninguém vai junto"),'data-v="0"'))}
 };
 const sorteado=()=>{const l=look(),u=S.pl.map(p=>p.l.c);while(u.length<PC.length&&u.includes(l.c))l.c=(l.c+1)%PC.length;return l};
-function ficha(n,l){
+
+
+function ficha(n,l,salvo){
+ 
  if(S.pl.some(p=>p.n.toLowerCase()===n.toLowerCase()))return toast("Esse nome já tá fichado");
  if(S.pl.length>=16)return toast(TX("Já tem 16. Isso é jogo ou comício?"));
  S.pl.push({id:S.uid++,n,l});S.nv=sorteado();buzz(20);tone("vote");return true;
@@ -1122,10 +1126,12 @@ const act={
   const n=sh.n.trim().replace(/\s+/g," "),p=P(sh.id);if(!n){toast("Falta o nome");return $("#enome").focus(),false}
   if(!p){if(!ficha(n,sh.l))return false;const i=$("#pname");if(i)i.value="";sh=null;return}
   if(S.pl.some(x=>x!==p&&x.n.toLowerCase()===n.toLowerCase()))return toast("Esse nome já tá fichado"),false;
+  
   const d=S.pl.find(x=>x!==p&&x.l.c===sh.l.c);if(d&&p.l.c!==sh.l.c){d.l.c=p.l.c;toast(`${d.n} ficou com a sua cor antiga`)}
   p.n=n;p.l=sh.l;sh=null;buzz(20)},
  rm:v=>{const i=S.pl.findIndex(p=>p.id===+v);if(i<0)return;const antes=JSON.stringify(S),p=S.pl[i];S.pl.splice(i,1);delete S.st[v];sh=null;saneia();
-  toast(`${p.n} saiu da roda`,"Desfazer",()=>{S=JSON.parse(antes)})},
+  toast(`${p.n} saiu da roda${""}`,"Desfazer",()=>{S=JSON.parse(antes)})},
+ 
  regras:()=>{if(S.scr!=="regras")S.de=jogando()?"jogo":"home";sh=null;ir("regras")},
  pronto:()=>{if(S.de==="jogo"&&S.on)retoma();else ir("home")},
  meta:v=>{S.meta=+v;if(S.on&&S.meta&&S.j>=S.meta)toast(`Já foram ${S.j} casos: a festa acaba no próximo`,0,0,4000)},
@@ -1207,6 +1213,7 @@ function arruma(){
  if(S.scr==="pass"&&!quemVota())S.votes.pop();
 }
 try{arruma()}catch(e){S=Object.assign(def(),{pl:S.pl.filter(p=>p?.l&&p.id!=null),uid:S.uid,own:S.own})}
+
 render();marca("abriu");
 if("serviceWorker"in navigator&&(location.protocol==="https:"||location.search==="?sw"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
