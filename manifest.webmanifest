@@ -1,6 +1,6 @@
 {
-  "name": "Amigo de Buesta",
-  "short_name": "Amigo de Buesta",
+  "name": "Dedo-Duro",
+  "short_name": "Dedo-Duro",
   "description": "Jogo de festa: a roda aponta quem é mais capaz de cada carta.",
   "lang": "pt-BR",
   "id": "./",
@@ -10,8 +10,23 @@
   "background_color": "#25061a",
   "theme_color": "#25061a",
   "icons": [
-    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
